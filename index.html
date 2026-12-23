@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A Special Gift ❤️</title>
+<style>
+body {
+  background: linear-gradient(135deg,#fce4ec,#f8bbd0);
+  font-family: Arial,sans-serif;
+  text-align: center;
+  padding: 50px 15px;
+  color: #713b50;
+}
+.box {
+  background: white;
+  padding: 30px 20px;
+  border-radius: 25px;
+  max-width: 400px;
+  margin: auto;
+  box-shadow: 0 5px 25px #0002;
+}
+input,button {
+  padding: 13px;
+  border-radius: 12px;
+  border: 1px solid #e8a9bd;
+  font-size: 18px;
+  margin: 8px;
+}
+button {
+  background: #d8759b;
+  color: white;
+  border: 0;
+}
+#gift {display:none; white-space:pre-wrap;}
+</style>
+</head>
+<body>
+<div class="box">
+<h1>🎁 A Special Gift</h1>
+<p>في هدية صغيرة ناطرتك ❤️</p>
+<p>أدخل الكود السري</p>
+<input id="pass" type="password" placeholder="Secret Code">
+<br>
+<button onclick="unlock()">افتح هديتك 💗</button>
+<p id="error"></p>
+<div id="gift">
+<h2>مفاجأة إلك! 🎀</h2>
+<p id="message"></p>
+</div>
+</div>
+
+<script>
+async function unlock() {
+const pass = document.getElementById("pass").value;
+const error = document.getElementById("error");
+try {
+const enc = new TextEncoder();
+const salt = Uint8Array.from(atob("uti0tNuQQdIODEIuou4Rlg=="),c=>c.charCodeAt(0));
+const iv = Uint8Array.from(atob("7ZM7bjAsTsbJHfbt"),c=>c.charCodeAt(0));
+const data = Uint8Array.from(atob("GLto8HSx21770eBMav4zVnceI15Ny0CNVqyRe4zl2fYxFAajsl5b4Wbq5CTpXQ5VRINMeUyonV9hxZPPJeNeY98755HQwsLrbkmmV70vWr1oyjC1KQUqVBnDAvL7PrOpt66i+DY6TwtcxYRd8ZnVgsFoInSRIWd6dBI+itjHPulG3QLYO+btUlLlkao="),c=>c.charCodeAt(0));
+const material = await crypto.subtle.importKey("raw",enc.encode(pass),"PBKDF2",false,["deriveKey"]);
+const key = await crypto.subtle.deriveKey(
+{name:"PBKDF2",salt,iterations:600000,hash:"SHA-256"},
+material,{name:"AES-GCM",length:256},false,["decrypt"]);
+const result = await crypto.subtle.decrypt({name:"AES-GCM",iv},key,data);
+document.getElementById("message").textContent = new TextDecoder().decode(result);
+document.getElementById("gift").style.display="block";
+error.textContent="";
+} catch(e) {
+document.getElementById("gift").style.display="none";
+error.textContent="الكود غلط، جرّب مرة تانية ❤️";
+}
+}
+</script>
+</body>
+</html>
